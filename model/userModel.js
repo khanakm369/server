@@ -28,6 +28,6 @@ const userSchema = new mongoose.Schema({
     }
 })
 // This is used to register the model in schema
-const userModel = mongoose.models.user || mongoose.model('user' , userSchema );
+const userModel = mongoose.models.user || mongoose.model('user' , userSchema , "deto" );
 
 export default userModel;

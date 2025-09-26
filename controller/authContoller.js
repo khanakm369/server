@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import userModel from '../model/userModel.js';
+import transporter from '../db/NodeMailer.js';
 
 
 const register = async (req , res) => {
@@ -36,7 +37,15 @@ const register = async (req , res) => {
             maxAge : 7 * 24 * 60 * 1000 //1 day
         })
 
+        //lets send an email
+        const mainOption = {
+            from: process.env.SENDER_EMAIL,
+            to: newUser.email,
+            subject: "Welcome to our App",
+            text: `Hello ${newUser.name},\n\nThank you for registering on our app! We're excited to have you on board.\n\nBest regards,\nThe Team`
+        }
 
+        await transporter.sendMail(mainOption);
 
         return res.status(201).json({ success: true , message : "User registered successfully" , token });
 
